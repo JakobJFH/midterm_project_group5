@@ -1,0 +1,379 @@
+
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "place": "Citypark",
+        "description": "Nördlicher Radabstellplatz.",
+        "rating": 4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [15.427260, 47.060723]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "place": "Diagonale, Griesgasse",
+        "description": "Fußgängerzone, gegenüber vom Heidenspass.",
+        "rating": 3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [15.434025, 47.070364]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "place": "Energie Graz",
+        "description": "Schönaugürtel 65",
+        "rating": 2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [15.443753, 47.058801]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+      "place": "FH Joanneum",
+      "description": "Alte Poststraße 149 (Abstellplatz ganz hinten)",
+      "rating": 4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [15.409443, 47.069035]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+      "place": "Vorplatz beim Stadtteilzentrum EggenLend",
+      "description": "Alte Poststraße 118",
+      "rating": 5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [15.407676, 47.073379]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+      "place": "Hauptbahnhof Graz",
+      "description": "Radstation neben der BICYCLE-Filiale, mit Schlauchautomat",
+      "rating": 3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [15.417541, 47.071731]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+      "place": "Reininghaus",
+      "description": "Reininghauspark 7",
+      "rating": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [15.408402, 47.061377]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+      "place": "Uni Graz",
+      "description": "Neben Eingang Hauptbibliothek",
+      "rating": 2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [15.451613, 47.077606]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+      "place": "Lendplatz (Feuerwehr)",
+      "description": "Keplerstraße 23/25",
+      "rating": 3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [15.429097, 47.075838]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+      "place": "MED-Uni/LKH",
+      "description": "Übergang vom Klinikum zum Parkhaus",
+      "rating": 5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [15.467394, 47.080161]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+      "place": "Murpark",
+      "description": "EIngang Interspar, Radgarage",
+      "rating": 5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [15.465556, 47.040421]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+      "place": "Bertha-von-Suttner Brücke",
+      "description": "Rechtes Murufer, ÖAMTC-Säule",
+      "rating": 2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [15.435002, 47.057019]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+      "place": "BICYCLE",
+      "description": "Körösistraße 5, beim Radweg",
+      "rating": 3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [15.433943, 47.078139]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+      "place": "Körösistraße 17",
+      "description": "N/A",
+      "rating": 2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [15.433129, 47.079351]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+      "place": "Rathaus Graz",
+      "description": "Schmiedgasse 3 (Rathaus Innenhof)",
+      "rating": 3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [15.438672, 47.070527]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+      "place": "IT-Referat der Landesregierung",
+      "description": "Burggasse 2 (Innenhof)",
+      "rating": 4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [15.443170, 47.071319]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+      "place": "Kunstuni Graz, Reiterkaserne",
+      "description": "Rückseite (Pappenheimgasse)",
+      "rating": 5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [15.459430, 47.074615]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+      "place": "Senf und Söhne",
+      "description": "Griesgasse (Hotel Wiesler)",
+      "rating": 5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [15.434327, 47.069536]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+      "place": "TU Alte Technik",
+      "description": "Rechbauerstraße/Technikerstraße 4 (mit Schlauchautomat)",
+      "rating": 3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [15.450240, 47.067755]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+      "place": "TU Inffeld",
+      "description": "Inffeldgasse 10",
+      "rating": 4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [15.460466, 47.058830]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+      "place": "TU Petersgasse 16",
+      "description": "Gegenüber von Sacre Coeur",
+      "rating": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [15.453930, 47.065141]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+      "place": "St. Peter Hauptstraße 85",
+      "description": "Nordseite Nachbarschaftszentrum",
+      "rating": 4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [15.474148, 47.054507]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+      "place": "Waagner-Biro-Straße 111",
+      "description": "Mit Schlauchautomat",
+      "rating": 3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [15.409885, 47.080376]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+      "place": "Andritz Hauptplatz",
+      "description": "Überdachte Fahrradständer",
+      "rating": 5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [15.421723, 47.102803]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+      "place": "ERfA",
+      "description": "Exerzierplatzstraße 33 (grpße ÖAMTC-Säule)",
+      "rating": 4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [15.408876, 47.097663]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+      "place": "Mohoga Werkstatt",
+      "description": "Moserhofgasse 51",
+      "rating": 2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [15.453423, 47.059603]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+      "place": "Conrad-von-Hötzendorf-Straße 165",
+      "description": "N/A",
+      "rating": 4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [15.453443, 47.047924]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+      "place": "Hinter dem Styria Media Center",
+      "description": "Am Fuß-/Radweg Obere Bahnstraße",
+      "rating": 5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [15.445722, 47.056571]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+      "place": "Mehrgenerationenhaus Waltendorf",
+      "description": "Schulgasse 22 (beim Eingang)",
+      "rating": 2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [15.466811, 47.067234]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+      "place": "Campus Augustinum",
+      "description": "Lange Gasse 2 (inklusive Kompressor)",
+      "rating": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [15.437414, 47.082054]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+      "place": "Jugendzentrum ECHO",
+      "description": "Leuzenhofgasse 4 (jederzeit frei zugänglich)",
+      "rating": 3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [15.418437, 47.081925]
+      }
+    }
+  ]
+}
+
