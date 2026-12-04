@@ -567,4 +567,734 @@ document.querySelector("#delete-suggestions")
   // 6. Register the event. loadPlaces is a function reference, not loadPlaces().
   loadButton.disabled = false;
   loadButton.addEventListener("click", loadPlaces);
+
+// =========================================
+// DISTRICT BUDGET DATA
+// =========================================
+
+const districtBudgets = {
+
+    1: 8382,   // Innere Stadt
+    2: 13754,   // St. Leonhard
+    3: 143,   // Geidorf
+    4: 58,   // Lend
+    5: 784,   // Gries
+    6: 2217,   // Jakomini
+    7: 77382,   // Liebenau
+    8: 10430,   // St. Peter
+    9: 28188,   // Waltendorf
+    10: 14628,  // Ries
+    11: 15784,  // Mariatrost
+    12: 21194,  // Andritz
+    13: 24439,  // Gösting
+    14: 6314,  // Eggenberg
+    15: 31247,  // Wetzelsdorf
+    16: 29932,  // Straßgang
+    17: 30921   // Puntigam
+
+};
+
+// =========================================
+// CREATE DISTRICT BUDGET MAP
+// =========================================
+
+const budgetMap = L.map("budget-map")
+    .setView([47.0707, 15.4395], 12);
+
+// Add OpenStreetMap basemap
+
+L.tileLayer(
+    "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {
+        maxZoom: 19,
+        attribution:
+            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }
+).addTo(budgetMap);
+
+// Add scale bar
+
+L.control.scale({
+    position: "bottomleft",
+    metric: true,
+    imperial: false,
+    maxWidth: 150
+}).addTo(budgetMap);
+
+// =========================================
+// DISTRICT BUDGET COLORS
+// =========================================
+
+function getBudgetColor(budget) {
+
+    if (budget == null) return "#cccccc";
+
+    return budget > 20000 ? "#08519c" :
+           budget > 10000 ? "#3182bd" :
+           budget > 5000 ? "#6baed6" :
+           budget > 1000  ? "#bdd7e7" :
+                             "#eff3ff";
+}
+
+function districtStyle(feature) {
+
+    const districtNumber =
+        feature.properties.BEZIRKS_NR;
+
+    const budget = districtBudgets[districtNumber];
+
+    return {
+        fillColor: getBudgetColor(budget),
+        color: "#455a64",
+        weight: 1.5,
+        opacity: 1,
+        fillOpacity: 0.65
+    };
+}
+
+// =========================================
+// DISTRICT HOVER INFORMATION
+// =========================================
+
+let districtLayer;
+
+function onEachDistrict(feature, layer) {
+
+    const districtNumber =
+        feature.properties.BEZIRKS_NR;
+
+    const districtName =
+        feature.properties.BEZIRKS_NAME;
+
+    const budget =
+        districtBudgets[districtNumber];
+
+    // Format the budget as a euro amount
+
+    const formattedBudget = budget == null
+        ? "No data available"
+        : new Intl.NumberFormat("de-AT", {
+            style: "currency",
+            currency: "EUR",
+            maximumFractionDigits: 2
+        }).format(budget);
+
+    // Display information when hovering
+
+    layer.bindTooltip(
+        `<strong>${districtNumber}. ${districtName}</strong>
+         <br>Accumulated district budget:
+         <br>${formattedBudget}`,
+        {
+            sticky: true,
+            direction: "top",
+            className: "budget-tooltip"
+        }
+    );
+
+    // Highlight the district when hovering
+
+    layer.on("mouseover", function () {
+
+        layer.setStyle({
+            weight: 3,
+            color: "#174b39",
+            fillOpacity: 0.85
+        });
+
+    });
+
+    // Restore the original appearance
+
+    layer.on("mouseout", function () {
+
+        districtLayer.resetStyle(layer);
+
+    });
+
+    // Also allow users to click or tap a district
+
+    layer.bindPopup(
+        `<strong>${districtNumber}. ${districtName}</strong>
+         <br>Accumulated district budget:
+         <br>${formattedBudget}`
+    );
+}
+
+// =========================================
+// LOAD DISTRICT BOUNDARIES
+// =========================================
+
+async function loadDistricts() {
+
+    const response = await fetch(
+        "data/graz-districts.geojson"
+    );
+
+    if (!response.ok) {
+        throw new Error("Could not load district boundaries.");
+    }
+
+    const data = await response.json();
+
+    // Check the dataset
+
+    if (data.type !== "FeatureCollection") {
+        throw new Error("Invalid district GeoJSON file.");
+    }
+
+    // Create the district polygons
+
+    districtLayer = L.geoJSON(data, {
+
+        style: districtStyle,
+
+        onEachFeature: onEachDistrict
+
+    }).addTo(budgetMap);
+
+    // Zoom to the boundaries of Graz
+
+    budgetMap.fitBounds(
+        districtLayer.getBounds(),
+        {
+            padding: [20, 20]
+        }
+    );
+}
+
+// =========================================
+// REPAIR STATIONS ON THE BUDGET MAP
+// =========================================
+
+let budgetStationsLayer;
+
+async function loadBudgetStations() {
+
+    const response = await fetch(dataUrl);
+
+    if (!response.ok) {
+        throw new Error("Could not load repair stations.");
+    }
+
+    const data = await response.json();
+
+    checkData(data);
+
+    // Create a separate pane above district polygons
+
+    budgetMap.createPane("budgetStations");
+
+    budgetMap.getPane("budgetStations")
+        .style.zIndex = 450;
+
+    // Create repair station markers
+
+    budgetStationsLayer = L.geoJSON(data, {
+
+        pointToLayer: function (feature, latlng) {
+
+            return L.circleMarker(latlng, {
+                pane: "budgetStations",
+                radius: 6,
+                color: "#174b39",
+                fillColor: "#287b54",
+                fillOpacity: 1,
+                weight: 2
+            });
+
+        },
+
+        onEachFeature: addPopup
+
+    }).addTo(budgetMap);
+
+    return data.features.length;
+}
+
+// =========================================
+// BUDGET MAP LEGEND
+// =========================================
+
+const budgetLegend = L.control({
+    position: "bottomright"
+});
+
+budgetLegend.onAdd = function () {
+
+    const div = L.DomUtil.create(
+        "div",
+        "budget-legend"
+    );
+
+    div.innerHTML = `
+        <strong>District Budget</strong>
+
+        <div>
+            <i style="background:#eff3ff"></i>
+            €1,000 or less
+        </div>
+
+        <div>
+            <i style="background:#bdd7e7"></i>
+            €1,001 – €5,000
+        </div>
+
+        <div>
+            <i style="background:#6baed6"></i>
+            €5,001 – €10,000
+        </div>
+
+        <div>
+            <i style="background:#3182bd"></i>
+            €10,001 – €20,000
+        </div>
+
+        <div>
+            <i style="background:#08519c"></i>
+            More than €20,000
+        </div>
+
+        <div>
+            <i style="background:#cccccc"></i>
+            No data available
+        </div>
+
+        <hr>
+
+        <div>
+            <span style="color:#287b54;">●</span>
+            Existing Repair Stations
+        </div>
+    `;
+
+    L.DomEvent.disableClickPropagation(div);
+
+    return div;
+};
+
+budgetLegend.addTo(budgetMap);
+
+// =========================================
+// INITIALIZE THE BUDGET MAP
+// =========================================
+
+async function initializeBudgetMap() {
+
+    const budgetStatus =
+        document.querySelector("#budget-map-status");
+
+    try {
+
+        // Load both datasets
+
+        await loadDistricts();
+
+        const stationCount =
+            await loadBudgetStations();
+
+        // Allow users to toggle individual layers
+
+        L.control.layers(
+            {},
+            {
+                "District Budgets": districtLayer,
+                "Existing Repair Stations": budgetStationsLayer
+            },
+            {
+                collapsed: false,
+                position: "topright"
+            }
+        ).addTo(budgetMap);
+
+        budgetStatus.textContent =
+            "17 districts and " + stationCount +
+            " existing bike repair stations loaded.";
+
+    } catch (error) {
+
+        budgetStatus.textContent =
+            "Could not load the budget map: " +
+            error.message;
+
+        console.error(error);
+
+    }
+}
+
+// Automatically load the budget map
+
+initializeBudgetMap();
+
+// =========================================
+// DISTRICT POPULATION DATA
+// January 2026 - City of Graz
+// =========================================
+
+const districtPopulations = {
+
+    1: 3214,    // Innere Stadt
+    2: 14522,   // St. Leonhard
+    3: 23826,   // Geidorf
+    4: 34684,   // Lend
+    5: 30781,   // Gries
+    6: 32316,   // Jakomini
+    7: 16760,   // Liebenau
+    8: 16610,   // St. Peter
+    9: 12429,   // Waltendorf
+    10: 6232,   // Ries
+    11: 10005,  // Mariatrost
+    12: 19432,  // Andritz
+    13: 11426,  // Gösting
+    14: 26273,  // Eggenberg
+    15: 16932,  // Wetzelsdorf
+    16: 21293,  // Straßgang
+    17: 11194   // Puntigam
+
+};
+
+// =========================================
+// CREATE POPULATION MAP
+// =========================================
+
+const populationMap = L.map("population-map")
+    .setView([47.0707, 15.4395], 12);
+
+// Add OpenStreetMap basemap
+
+L.tileLayer(
+    "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {
+        maxZoom: 19,
+        attribution:
+            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }
+).addTo(populationMap);
+
+// Add scale bar
+
+L.control.scale({
+    position: "bottomleft",
+    metric: true,
+    imperial: false,
+    maxWidth: 150
+}).addTo(populationMap);
+
+// =========================================
+// DISTRICT POPULATION COLORS
+// =========================================
+
+function getPopulationColor(population) {
+
+    if (population == null) return "#cccccc";
+
+    return population > 30000 ? "#54278f" :
+           population > 20000 ? "#756bb1" :
+           population > 15000 ? "#9e9ac8" :
+           population > 10000 ? "#cbc9e2" :
+                                "#f2f0f7";
+}
+
+function populationStyle(feature) {
+
+    const districtNumber =
+        feature.properties.BEZIRKS_NR;
+
+    const population =
+        districtPopulations[districtNumber];
+
+    return {
+        fillColor: getPopulationColor(population),
+        color: "#455a64",
+        weight: 1.5,
+        opacity: 1,
+        fillOpacity: 0.65
+    };
+}
+
+// =========================================
+// DISTRICT POPULATION HOVER INFORMATION
+// =========================================
+
+let populationDistrictLayer;
+
+function onEachPopulationDistrict(feature, layer) {
+
+    const districtNumber =
+        feature.properties.BEZIRKS_NR;
+
+    const districtName =
+        feature.properties.BEZIRKS_NAME;
+
+    const population =
+        districtPopulations[districtNumber];
+
+    // Format the population number
+
+    const formattedPopulation = population == null
+        ? "No data available"
+        : new Intl.NumberFormat("en-US")
+            .format(population) + " inhabitants";
+
+    // Display information when hovering
+
+    layer.bindTooltip(
+        `<strong>${districtNumber}. ${districtName}</strong>
+         <br>Population:
+         <br>${formattedPopulation}
+         <br>January 2026`,
+        {
+            sticky: true,
+            direction: "top",
+            className: "population-tooltip"
+        }
+    );
+
+    // Highlight the district when hovering
+
+    layer.on("mouseover", function () {
+
+        layer.setStyle({
+            weight: 3,
+            color: "#174b39",
+            fillOpacity: 0.85
+        });
+
+    });
+
+    // Restore the original appearance
+
+    layer.on("mouseout", function () {
+
+        populationDistrictLayer.resetStyle(layer);
+
+    });
+
+    // Allow users to click or tap a district
+
+    layer.bindPopup(
+        `<strong>${districtNumber}. ${districtName}</strong>
+         <br>Population: ${formattedPopulation}
+         <br>January 2026`
+    );
+
+}
+
+// =========================================
+// LOAD POPULATION DISTRICT BOUNDARIES
+// =========================================
+
+async function loadPopulationDistricts() {
+
+    const response = await fetch(
+        "data/graz-districts.geojson"
+    );
+
+    if (!response.ok) {
+        throw new Error(
+            "Could not load district boundaries."
+        );
+    }
+
+    const data = await response.json();
+
+    // Check the dataset
+
+    if (data.type !== "FeatureCollection") {
+        throw new Error("Invalid district GeoJSON.");
+    }
+
+    // Create the district polygons
+
+    populationDistrictLayer = L.geoJSON(data, {
+
+        style: populationStyle,
+
+        onEachFeature: onEachPopulationDistrict
+
+    }).addTo(populationMap);
+
+    // Zoom to the boundaries of Graz
+
+    populationMap.fitBounds(
+        populationDistrictLayer.getBounds(),
+        {
+            padding: [20, 20]
+        }
+    );
+
+}
+
+// =========================================
+// REPAIR STATIONS ON THE POPULATION MAP
+// =========================================
+
+let populationStationsLayer;
+
+async function loadPopulationStations() {
+
+    const response = await fetch(dataUrl);
+
+    if (!response.ok) {
+        throw new Error(
+            "Could not load repair stations."
+        );
+    }
+
+    const data = await response.json();
+
+    checkData(data);
+
+    // Create a separate pane above district polygons
+
+    populationMap.createPane("populationStations");
+
+    populationMap.getPane("populationStations")
+        .style.zIndex = 450;
+
+    // Create repair station markers
+
+    populationStationsLayer = L.geoJSON(data, {
+
+        pointToLayer: function (feature, latlng) {
+
+            return L.circleMarker(latlng, {
+                pane: "populationStations",
+                radius: 6,
+                color: "#174b39",
+                fillColor: "#287b54",
+                fillOpacity: 1,
+                weight: 2
+            });
+
+        },
+
+        onEachFeature: addPopup
+
+    }).addTo(populationMap);
+
+    return data.features.length;
+
+}
+
+// =========================================
+// POPULATION MAP LEGEND
+// =========================================
+
+const populationLegend = L.control({
+    position: "bottomright"
+});
+
+populationLegend.onAdd = function () {
+
+    const div = L.DomUtil.create(
+        "div",
+        "population-legend"
+    );
+
+    div.innerHTML = `
+        <strong>District Population</strong>
+
+        <div>
+            <i style="background:#f2f0f7"></i>
+            10,000 or fewer
+        </div>
+
+        <div>
+            <i style="background:#cbc9e2"></i>
+            10,001 – 15,000
+        </div>
+
+        <div>
+            <i style="background:#9e9ac8"></i>
+            15,001 – 20,000
+        </div>
+
+        <div>
+            <i style="background:#756bb1"></i>
+            20,001 – 30,000
+        </div>
+
+        <div>
+            <i style="background:#54278f"></i>
+            More than 30,000
+        </div>
+
+        <div>
+            <i style="background:#cccccc"></i>
+            No data available
+        </div>
+
+        <hr>
+
+        <div>
+            <span style="color:#287b54;">●</span>
+            Existing Repair Stations
+        </div>
+    `;
+
+    L.DomEvent.disableClickPropagation(div);
+
+    return div;
+
+};
+
+populationLegend.addTo(populationMap);
+
+// =========================================
+// INITIALIZE THE POPULATION MAP
+// =========================================
+
+async function initializePopulationMap() {
+
+    const populationStatus =
+        document.querySelector("#population-map-status");
+
+    try {
+
+        // Load both datasets
+
+        await loadPopulationDistricts();
+
+        const stationCount =
+            await loadPopulationStations();
+
+        // Allow users to toggle individual layers
+
+        L.control.layers(
+            {},
+            {
+                "District Population":
+                    populationDistrictLayer,
+
+                "Existing Repair Stations":
+                    populationStationsLayer
+            },
+            {
+                collapsed: false,
+                position: "topright"
+            }
+        ).addTo(populationMap);
+
+        populationStatus.textContent =
+            populationDistrictLayer.getLayers().length +
+            " districts and " + stationCount +
+            " existing bike repair stations loaded.";
+
+    } catch (error) {
+
+        populationStatus.textContent =
+            "Could not load the population map: " +
+            error.message;
+
+        console.error(error);
+
+    }
+
+}
+
+// Automatically load the population map
+
+initializePopulationMap();
+
 }

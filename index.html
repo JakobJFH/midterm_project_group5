@@ -114,10 +114,8 @@
 </section>
 
 
-      <h3>Evtl text</h3>
-      <p>Evtl text</p>
-      <ul id="observations"><li>Evtl text</li></ul>
-      <p>Evtl Text</p>
+      <h3>List of all Bike Service Stations</h3>
+      <ul id="observations"><li>No Service Stations loaded yet</li></ul>
     </section>
 
 
@@ -126,95 +124,89 @@
 
   <h2>District Budgets in Graz</h2>
 
-  <p>
-    The following chart shows the accumulated district
-    budgets (Angespartes Bezirksbudget) across the
-    17 districts of Graz.
-  </p>
 
   <p>
-    The distribution of available financial resources
-    may provide additional context when discussing
-    investments in local cycling infrastructure.
-    However, these figures represent accumulated
-    district funds rather than total infrastructure
-    spending or the overall financial capacity
-    of each district.
+    The interactive map below shows the accumulated
+    district budgets across the 17 districts of Graz.
+
+    Hover over a district to see its available budget.
+    Existing bicycle repair stations are also displayed
+    to allow a comparison between financial resources
+    and existing cycling infrastructure.
   </p>
 
-  <figure class="budget-figure">
 
-    <img
-      src="images/graz-budget.jpeg"
-      alt="Bar chart comparing accumulated district budgets
-      across the 17 districts of Graz."
-    >
 
-    <figcaption>
-      Accumulated district budgets in Graz.
-      Source: Stadt Graz / image supplied for this project.
-      Reference date to be verified.
-    </figcaption>
+  <!-- INTERACTIVE DISTRICT BUDGET MAP -->
 
-  </figure>
+  <div id="budget-map"
+     aria-label="Map of district budgets and bike repair stations in Graz">
+  </div>
+
+  <p id="budget-map-status" class="note" role="status">
+    Loading district boundaries and repair stations...
+  </p>
+
+  <p class="note">
+    Source: City of Graz, district boundaries and
+    accumulated district budgets.
+  </p>
+
 
 </section>
+
 
 
 <!-- POPULATION DISTRIBUTION SECTION -->
+
 <section id="population-section">
 
-  <h2>Population Distribution in Graz</h2>
+    <h2>Population Distribution in Graz</h2>
 
-  <p>
-    Understanding where people live is important
-    when planning accessible bicycle infrastructure.
-    Districts with higher population densities
-    may have a greater potential demand for public
-    bicycle repair facilities.
-  </p>
+    <p>
+        Understanding where people live is important
+        when planning accessible bicycle infrastructure.
+        Districts with larger populations may have a
+        greater potential demand for public bicycle
+        repair facilities.
+    </p>
 
-  <p>
-    The interactive map below is provided by the
-    City of Graz through its ViBe platform
-    (Visualisierung der Bevölkerung).
-    It provides demographic statistics for all
-    17 districts of Graz.
-  </p>
+    <p>
+        The interactive map below shows the population
+        of all 17 districts of Graz. Hover over a
+        district to see its population.
+        Existing bicycle repair stations are also
+        displayed on the map.
+    </p>
 
-  <div class="population-map-container">
+    <!-- INTERACTIVE POPULATION MAP -->
 
-    <iframe
-      src="https://vibe.app.graz.at/ext/index.html"
-      title="Interactive Population Map of Graz"
-      loading="lazy">
-    </iframe>
+    <div id="population-map"
+         aria-label="Population and bicycle repair stations in Graz">
+    </div>
 
-  </div>
+    <p id="population-map-status" class="note" role="status">
+        Loading population data and repair stations...
+    </p>
 
-  <p class="note">
-    If the interactive application does not display
-    correctly, you can access it directly here:
-    <a
-      href="https://vibe.app.graz.at/ext/index.html"
-      target="_blank"
-      rel="noopener noreferrer">
-      Open the Graz ViBe Population Map
-    </a>.
-  </p>
-
-  <p class="note">
-    Source: City of Graz, ViBe
-    (Visualisierung der Bevölkerung).
-  </p>
+    <p class="note">
+        Source:
+        <a href="https://www.graz.at/cms/beitrag/10034466/7772565/Bevoelkerung.html"
+           target="_blank"
+           rel="noopener noreferrer">
+            City of Graz
+        </a>,
+        district population statistics, January 2026.
+    </p>
 
 </section>
+
 
 
   </main>
   <footer>
-    <p>evtl Text </p>
-    <p>evtl text </p>
+    <p>402.407 Mid-Term project by Judith Kirschen, Valentin Wunsch and Jakob Höhl </p>
+    <p>Sources: Stadt Graz, OSM, nachhaltig-in-graz.at, Google Maps</p>
   </footer>
 </body>
 </html>

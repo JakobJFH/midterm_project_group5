@@ -170,25 +170,61 @@ footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #697a86; fon
   border-left: 5px solid #27634d;
 }
 
-.budget-figure {
-  margin: 1.5rem 0;
-  text-align: center;
+
+/* INTERACTIVE DISTRICT BUDGET MAP */
+
+#budget-map {
+    width: 100%;
+    height: 550px;
+    margin-top: 1.5rem;
+    border: 1px solid #697a86;
 }
 
-.budget-figure img {
-  display: block;
-  width: 100%;
-  max-width: 800px;
-  height: auto;
-  margin: 0 auto;
-  border: 1px solid #dddddd;
+/* DISTRICT BUDGET TOOLTIP */
+
+.budget-tooltip {
+    background-color: white;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-size: 14px;
+    line-height: 1.6;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
 }
 
-.budget-figure figcaption {
-  margin-top: 0.75rem;
-  color: #697a86;
-  font-size: 0.85rem;
+.budget-tooltip strong {
+    color: #174b39;
 }
+
+/* BUDGET MAP LEGEND */
+
+.budget-legend {
+    background-color: white;
+    padding: 12px 15px;
+    border-radius: 6px;
+    font-size: 13px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.budget-legend i {
+    width: 18px;
+    height: 18px;
+    display: inline-block;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+.budget-legend div {
+    margin-top: 5px;
+}
+
+/* MOBILE BUDGET MAP */
+
+@media (max-width: 40rem) {
+    #budget-map {
+        height: 400px;
+    }
+}
+
 
 /* POPULATION MAP SECTION */
 
@@ -199,19 +235,63 @@ footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #697a86; fon
   border-left: 5px solid #005a73;
 }
 
-.population-map-container {
-  width: 100%;
-  height: 650px;
-  margin-top: 1.5rem;
-  border: 1px solid #697a86;
-  overflow: hidden;
+
+/* INTERACTIVE POPULATION MAP */
+
+#population-map {
+    width: 100%;
+    height: 550px;
+    margin-top: 1.5rem;
+    border: 1px solid #697a86;
 }
 
-.population-map-container iframe {
-  width: 100%;
-  height: 100%;
-  border: none;
+/* POPULATION MAP TOOLTIP */
+
+.population-tooltip {
+    background-color: white;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-size: 14px;
+    line-height: 1.6;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
 }
+
+.population-tooltip strong {
+    color: #174b39;
+}
+
+/* POPULATION MAP LEGEND */
+
+.population-legend {
+    background-color: white;
+    padding: 12px 15px;
+    border-radius: 6px;
+    font-size: 13px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.population-legend i {
+    width: 18px;
+    height: 18px;
+    display: inline-block;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+.population-legend div {
+    margin-top: 5px;
+}
+
+/* MOBILE POPULATION MAP */
+
+@media (max-width: 40rem) {
+
+    #population-map {
+        height: 400px;
+    }
+
+}
+
 
 /* MOBILE */
 
