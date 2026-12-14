@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
   <link rel="stylesheet" href="styles/style.css">
+  <!-- Layout for the scrolling story (one fixed map, chapters next to it) -->
+  <link rel="stylesheet" href="styles/story.css">
   <script src="scripts/app.js" defer></script>
 </head>
 <body>
@@ -19,194 +21,140 @@
 
   <nav aria-label="On this page">
     <ul>
-      <li><a href="#concept">The concept</a></li>
-      <li><a href="#map-section">Map and observations</a></li>
+      <li><a href="#story">The story</a></li>
+      <li><a href="#ch-suggest">Suggest a station</a></li>
+      <li><a href="#station-list">List of all stations</a></li>
     </ul>
   </nav>
+
   <main>
-    <section id="concept">
-      <h2>Bike Service stations in Graz</h2>
-      <p>Bike is known to be one of the most bike-friendly cities in Austria. Since Graz is home of many students, the bike usually is the fastest and most preferred way of transport. This makes the need for an adequate repair infrastructure obvious. On this page, we want to display, where such service stations are currently located but also want to give users the opportunity to suggest additional locations for new stations and rank existing ones.</p>
-      <p>Below the interactive map, you can also see how the population of Graz is distributed across the districts and how much budget each district has at their disposal (as of 2025). We added this to better show what measures might be necessary and possible for each district.</p>
+
+    <!-- Story: one map stays fixed, the chapters scroll past it.
+         Each chapter has an id that app.js uses to change the map. -->
+    <section id="story" class="story" aria-label="Story map">
+
+      <div class="story-map-wrap">
+        <div id="story-map" aria-label="Map of Graz that changes with each chapter"></div>
+      </div>
+
+      <div class="story-chapters">
+
+        <!-- Chapter 1: introduction -->
+        <article class="chapter" id="ch-intro">
+          <h2>Graz, a city of cyclists</h2>
+          <p>Graz is known to be one of the most bike-friendly cities in Austria. Since Graz is home to many students, the bike is usually the fastest and most preferred way of transport. Sooner or later every cyclist has a flat tyre or a loose screw, so a good network of public repair stations matters.</p>
+          <p>Scroll down to find out where these stations are, where people live, and where stations are still missing.</p>
+          <!-- role="status" lets screen readers announce the text when app.js changes it -->
+          <p id="status" class="note" role="status">Loading map data...</p>
+        </article>
+
+        <!-- Chapter 2: existing stations -->
+        <article class="chapter" id="ch-stations">
+          <h2>Where are the repair stations?</h2>
+          <p>The green dots show all known and mapped public bike service stations in Graz. Click a dot to see a description of the location, the tools available and a (fictional) rating.</p>
+          <p>Most stations are clustered in the central districts. The outer districts have only a few or none at all.</p>
+        </article>
+
+        <!-- Chapter 3: population density -->
+        <article class="chapter" id="ch-density">
+          <h2>Where do people live?</h2>
+          <p>Districts where many people live close together can be expected to have more cyclists and therefore a greater demand for repair stations. The map now shows the population density (inhabitants per km²) of all 17 districts.</p>
+          <p>We use density instead of the total population, because large districts would otherwise look important only because of their size. Hover over or tap a district to see its density, population and area.</p>
+          <p class="note"><small>Note: districts also include forests, fields and industrial areas, so the density is an average for the whole district.</small></p>
+        </article>
+
+        <!-- Chapter 4: gaps. Summary text and table rows are created by analyseGaps() in app.js -->
+        <article class="chapter" id="ch-gaps">
+          <h2>Where are stations missing?</h2>
+          <p>The circles show the area within 1 km of each station, which is roughly a 10-minute walk when pushing a bike with a flat tyre. Dense areas outside the circles are the gaps.</p>
+          <!-- Filled automatically by app.js from the data -->
+          <p id="gap-summary" role="status"></p>
+          <table class="gap-table">
+            <caption>Stations per district, sorted by stations per 10,000 inhabitants (districts with more than 2,000 inhabitants per km²)</caption>
+            <thead>
+              <tr>
+                <th scope="col">District</th>
+                <th scope="col">Inhabitants per km²</th>
+                <th scope="col">Stations</th>
+                <th scope="col">Stations per 10,000 inhabitants</th>
+              </tr>
+            </thead>
+            <tbody id="gap-table-body"></tbody>
+          </table>
+          <p class="note"><small>Stations are counted in the district whose boundary they lie in. A station just across a border can still serve the neighbouring district.</small></p>
+        </article>
+
+        <!-- Chapter 5: unspent district funds -->
+        <article class="chapter" id="ch-savings">
+          <h2>Who has money left over?</h2>
+          <p>Each Graz district council receives one euro per resident per year for local projects. Money that is not spent is carried over to the next year. The map shows these unspent funds per district as of early 2025.</p>
+          <p>Some districts with few stations, such as Liebenau, Puntigam and Straßgang, have saved up large amounts. Whether district councils may use this money for a repair station is an open question that would need to be checked with the city.</p>
+          <p class="note"><small>Source: <a href="https://www.meinbezirk.at/graz/c-politik/so-viel-geld-haben-die-grazer-bezirke-auf-dem-konto_a7153185" target="_blank" rel="noopener noreferrer">MeinBezirk Graz, 19 February 2025</a>.</small></p>
+        </article>
+
+        <!-- Chapter 6: suggest a new repair station.
+             The ids (suggest-form, gap-info, ...) are used by app.js, so do not rename them. -->
+        <article class="chapter" id="ch-suggest">
+          <h2>Your turn: suggest a new station</h2>
+          <p>Do you know a place in Graz where a new bicycle repair station would be useful? Search for a location and tell us why. The page shows you how far the nearest existing station is, so you can see whether your place would fill a gap.</p>
+
+          <form id="suggest-form">
+            <label for="suggest-place">Location name</label>
+            <input
+              type="text"
+              id="suggest-place"
+              placeholder="e.g. Geidorfplatz, Graz"
+              required
+              maxlength="100"
+            >
+            <button type="submit" id="search-place">Search Location</button>
+          </form>
+
+          <!-- Search results: app.js adds one button per result -->
+          <p id="search-status" role="status"></p>
+          <div id="search-results"></div>
+
+          <!-- Shown only after a result was chosen (hidden is removed by app.js) -->
+          <div id="suggest-details" hidden>
+            <h3 id="selected-place-name"></h3>
+            <!-- Distance to the nearest existing station (filled by app.js) -->
+            <p id="gap-info" role="status"></p>
+            <label for="suggest-description">Why should a repair station be built here?</label>
+            <textarea
+              id="suggest-description"
+              rows="4"
+              maxlength="500"
+              placeholder="Explain why this location needs a bicycle repair station."
+            ></textarea>
+            <button type="button" id="add-suggestion">Add Suggested Station</button>
+          </div>
+
+          <!-- Confirmation message -->
+          <p id="suggest-status" role="status"></p>
+
+          <p class="note"><small>Suggestions are saved only in your own browser.</small></p>
+          <button type="button" id="delete-suggestions">Delete All Suggested Stations</button>
+        </article>
+
+      </div>
     </section>
 
-    <section id="map-section">
-      <h2>Bike Service stations in Graz</h2>
-      <p>Below, you can see all known and mapped service stations in Graz on the map. You can click on each marker to be shown additional information such as a better description of the location or additional tools provided at the station. You can also see the (fictional) rating that the stations have.</p>
-      <!-- Our script finds these IDs and connects the button to loadPlaces. -->
-      <button id="load-data" type="button" disabled>Display Service Stations</button>
-      <p id="status" role="status">No observations loaded yet. Open with Live Server, then use the button.</p>
-      <!-- The map needs an explicit height in styles/style.css. -->
-      <div id="map" aria-label="Map of bike service stations in Graz"></div>
-      <p id="basemap-status" class="note" role="status"><small>Basemap: OpenStreetMap.</small></p>
-
-
-<!-- SUGGEST NEW REPAIR STATION -->
-
-<section id="suggest-section">
-
-  <h3>Suggest a New Bicycle Repair Station</h3>
-
-  <p>
-    Do you know a place in Graz where a new bicycle
-    repair station would be useful?
-    Search for a location and tell us why.
-  </p>
-
-  <form id="suggest-form">
-
-    <!-- PLACE NAME -->
-    <label for="suggest-place">
-      Location name
-    </label>
-
-    <input
-      type="text"
-      id="suggest-place"
-      placeholder="e.g. Geidorfplatz, Graz"
-      required
-      maxlength="100"
-    >
-
-    <button type="submit" id="search-place">
-      Search Location
-    </button>
-
-  </form>
-
-  <!-- SEARCH RESULTS -->
-  <p id="search-status" role="status"></p>
-
-  <div id="search-results"></div>
-
-  <!-- DESCRIPTION AND SUBMISSION -->
-  <div id="suggest-details" hidden>
-
-    <h4 id="selected-place-name"></h4>
-
-    <label for="suggest-description">
-      Why should a repair station be built here?
-    </label>
-
-    <textarea
-      id="suggest-description"
-      rows="4"
-      maxlength="500"
-      placeholder="Explain why this location needs a bicycle repair station."
-    ></textarea>
-
-    <button type="button" id="add-suggestion">
-      Add Suggested Station
-    </button>
-
-  </div>
-
-  <!-- CONFIRMATION MESSAGE -->
-  <p id="suggest-status" role="status"></p>
-
-  <!-- DELETE ALL SUGGESTED REPAIR STATIONS -->
-
-  <button type="button" id="delete-suggestions">
-    Delete All Suggested Stations
-  </button>
-
-
-</section>
-
-
-      <h3>List of all Bike Service Stations</h3>
+    <!-- Appendix: list of all stations, filled by app.js -->
+    <section id="station-list">
+      <h2>List of all Bike Service Stations</h2>
       <ul id="observations"><li>No Service Stations loaded yet</li></ul>
+      <p class="note">
+        Sources:
+        <a href="https://www.graz.at/cms/beitrag/10034466/7772565/Bevoelkerung.html" target="_blank" rel="noopener noreferrer">City of Graz</a>,
+        district population (January 2026), district areas (Stadtvermessung) and district boundaries.
+        Density classes were set by hand at natural gaps in the data.
+      </p>
     </section>
-
-
-<!-- DISTRICT BUDGET SECTION -->
-<section id="budget-section">
-
-  <h2>District Budgets in Graz</h2>
-
-
-  <p>
-    The interactive map below shows the accumulated
-    district budgets across the 17 districts of Graz.
-
-    Hover over a district to see its available budget.
-    Existing bicycle repair stations are also displayed
-    to allow a comparison between financial resources
-    and existing cycling infrastructure.
-  </p>
-
-
-
-  <!-- INTERACTIVE DISTRICT BUDGET MAP -->
-
-  <div id="budget-map"
-     aria-label="Map of district budgets and bike repair stations in Graz">
-  </div>
-
-  <p id="budget-map-status" class="note" role="status">
-    Loading district boundaries and repair stations...
-  </p>
-
-  <p class="note">
-    Source: City of Graz, district boundaries and
-    accumulated district budgets.
-  </p>
-
-
-</section>
-
-
-
-<!-- POPULATION DISTRIBUTION SECTION -->
-
-<section id="population-section">
-
-    <h2>Population Distribution in Graz</h2>
-
-    <p>
-        Understanding where people live is important
-        when planning accessible bicycle infrastructure.
-        Districts with larger populations may have a
-        greater potential demand for public bicycle
-        repair facilities.
-    </p>
-
-    <p>
-        The interactive map below shows the population
-        of all 17 districts of Graz. Hover over a
-        district to see its population.
-        Existing bicycle repair stations are also
-        displayed on the map.
-    </p>
-
-    <!-- INTERACTIVE POPULATION MAP -->
-
-    <div id="population-map"
-         aria-label="Population and bicycle repair stations in Graz">
-    </div>
-
-    <p id="population-map-status" class="note" role="status">
-        Loading population data and repair stations...
-    </p>
-
-    <p class="note">
-        Source:
-        <a href="https://www.graz.at/cms/beitrag/10034466/7772565/Bevoelkerung.html"
-           target="_blank"
-           rel="noopener noreferrer">
-            City of Graz
-        </a>,
-        district population statistics, January 2026.
-    </p>
-
-</section>
-
-
 
   </main>
   <footer>
     <p>402.407 Mid-Term project by Judith Kirschen, Valentin Wunsch and Jakob Höhl </p>
-    <p>Sources: Stadt Graz, OSM, nachhaltig-in-graz.at, Google Maps</p>
+    <p>Sources: Stadt Graz, OSM, nachhaltig-in-graz.at, Google Maps, MeinBezirk Graz</p>
   </footer>
 </body>
 </html>
