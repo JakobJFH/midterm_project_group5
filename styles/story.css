@@ -1,0 +1,222 @@
+/* Story map layout:
+   one map stays fixed (sticky) while the chapters scroll past it. */
+
+/* The story uses (almost) the whole window width,
+   even if main is narrower in style.css.
+   50% - 50vw moves the box from the middle of main to the left edge of the window;
+   the 1.5rem keep a small gap to both edges. */
+.story {
+  width: calc(100vw - 3rem);
+  margin-left: calc(50% - 50vw + 1.5rem);
+  display: grid;
+  /* Two columns: text (at least 320px) and map (twice as wide) */
+  grid-template-columns: minmax(320px, 1fr) 2fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.story-chapters {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.story-map-wrap {
+  grid-column: 2;
+  grid-row: 1;
+  /* sticky: the map scrolls normally until it reaches the top of the window,
+     then it stays there while the chapters next to it keep scrolling */
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 1rem 0;
+  box-sizing: border-box;
+}
+
+#story-map {
+  width: 100%;
+  height: 100%;
+  border: 1px solid #b0bec5;
+  border-radius: 6px;
+}
+
+/* Each chapter is a card; the active one is highlighted.
+   The large margin-bottom leaves space so that only one chapter
+   is in the middle of the screen at a time (see IntersectionObserver in app.js). */
+.chapter {
+  min-height: 70vh;
+  margin-bottom: 40vh;
+  padding: 1.5rem 1.25rem;
+  background: #ffffff;
+  border-left: 5px solid #d5e3dc;
+  border-radius: 6px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  opacity: 0.5;
+  transition: opacity 0.3s, border-color 0.3s;
+}
+
+.chapter:first-child {
+  margin-top: 20vh;
+}
+
+.chapter:last-child {
+  margin-bottom: 20vh;
+}
+
+.chapter.is-active {
+  opacity: 1;
+  border-left-color: #287b54;
+}
+
+/* Form elements inside the last chapter */
+.chapter input[type="text"],
+.chapter textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#search-results button {
+  display: block;
+  width: 100%;
+  margin: 0.25rem 0;
+  text-align: left;
+}
+
+/* Table in the "gaps" chapter */
+.gap-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  margin: 1rem 0;
+}
+
+.gap-table caption {
+  text-align: left;
+  font-size: 0.85rem;
+  margin-bottom: 0.4rem;
+}
+
+.gap-table th,
+.gap-table td {
+  padding: 0.35rem 0.4rem;
+  border-bottom: 1px solid #e0e0e0;
+  text-align: left;
+}
+
+.gap-table tbody tr {
+  cursor: pointer;
+}
+
+.gap-table tbody tr:hover,
+.gap-table tbody tr:focus {
+  background: #f1f5f3;
+  outline: none;
+}
+
+.gap-table tbody tr.is-selected {
+  background: #fdecea;
+  font-weight: bold;
+}
+
+/* Legend */
+.story-legend {
+  background: #ffffff;
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.25);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  max-width: 230px;
+}
+
+.story-legend .legend-block + .legend-block {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #e0e0e0;
+}
+
+.story-legend i {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 6px;
+  vertical-align: middle;
+  border: 1px solid #90a4ae;
+}
+
+.story-legend label {
+  display: block;
+  cursor: pointer;
+}
+
+.legend-dot,
+.legend-ring,
+.legend-square {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  vertical-align: middle;
+}
+
+.legend-dot {
+  border-radius: 50%;
+}
+
+.legend-dash {
+  display: inline-block;
+  vertical-align: middle;
+  width: 14px;
+  height: 0;
+  border-top: 3px dashed #c0392b;
+}
+
+.legend-ring {
+  border-radius: 50%;
+  border: 2px solid #287b54;
+  background: rgba(40, 123, 84, 0.12);
+  box-sizing: border-box;
+}
+
+#station-list {
+  margin-top: 2rem;
+}
+
+/* Small screens (phones): one column, map on top (half the screen height),
+   chapters scroll below it */
+@media (max-width: 800px) {
+  .story {
+    width: 100%;
+    margin-left: 0;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .story-map-wrap {
+    grid-column: 1;
+    grid-row: 1;
+    height: 50vh;
+    z-index: 2;
+    padding: 0;
+    background: #ffffff;
+  }
+
+  .story-chapters {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .chapter {
+    min-height: 40vh;
+    margin-bottom: 25vh;
+  }
+
+  .chapter:first-child {
+    margin-top: 2rem;
+  }
+
+  .story-legend {
+    font-size: 0.7rem;
+    line-height: 1.3;
+    max-width: 150px;
+    padding: 0.4rem 0.5rem;
+  }
+}
