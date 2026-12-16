@@ -36,6 +36,7 @@ Population density is calculated as **population ÷ district area**. Stations pe
 
 ## Project structure
 
+```text
 project-folder/
 ├── README.md
 ├── index.html
@@ -47,13 +48,14 @@ project-folder/
 └── data/
     ├── places.geojson
     └── graz-districts.geojson
+```
 
-- `index.html`** defines the page, story chapters, suggestion form and station list.
-- `scripts/app.js`** loads the GeoJSON datasets, creates the Leaflet map, manages layers and chapters, runs the gap analysis and handles user suggestions.
-- `styles/style.css`** contains the main website styling, map legend and form styles.
-- `styles/story.css`** contains the sticky-map story layout, chapter styling, table and responsive layout.
-- `data/places.geojson`** stores the repair station point features.
-- `data/graz-districts.geojson`** stores the district polygons.
+- **`index.html`** defines the page, story chapters, suggestion form and station list.
+- **`scripts/app.js`** loads the GeoJSON datasets, creates the Leaflet map, manages layers and chapters, runs the gap analysis and handles user suggestions.
+- **`styles/style.css`** contains the main website styling, map legend and form styles.
+- **`styles/story.css`** contains the sticky-map story layout, chapter styling, table and responsive layout.
+- **`data/places.geojson`** stores the repair station point features.
+- **`data/graz-districts.geojson`** stores the district polygons.
 
 ## How to run the project
 
